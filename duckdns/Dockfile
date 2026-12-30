@@ -1,0 +1,6 @@
+FROM alpine:3.21
+RUN apk add --no-cache curl ca-certificates
+COPY update.sh /usr/local/bin/update.sh
+RUN chmod +x /usr/local/bin/update.sh
+CMD ["/usr/local/bin/update.sh"]
+  
