@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: edge-proxy
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: UPSTREAM_HOST
+        value: example.invalid
+      - key: UPSTREAM_PORT
+        value: "80"
+
+  - type: cron
+    name: duckdns-updater
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./duckdns/Dockerfile
+    schedule: "*/5 * * * *"
+    envVars:
+      - key: DUCKDNS_TOKEN
+        sync: false
+      - key: DUCKDNS_DOMAINS
+        sync: false
+      - key: DUCKDNS_IP
+        value: ""

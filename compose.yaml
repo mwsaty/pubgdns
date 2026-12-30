@@ -1,0 +1,9 @@
+services:
+  edge-proxy:
+    build: .
+    ports:
+      - "10000:10000"
+    environment:
+      PORT: "10000"
+      UPSTREAM_HOST: "${UPSTREAM_HOST:-example.invalid}"
+      UPSTREAM_PORT: "${UPSTREAM_PORT:-80}"
